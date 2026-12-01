@@ -14,6 +14,7 @@
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 /[Aa]ssets/[Ff]ree[Aa]ssets/
+/[Aa]ssets/[Pp]lugins/
 *.log
 
 # Memory Profiler generated files
