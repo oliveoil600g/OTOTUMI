@@ -14,6 +14,8 @@ public class PlayerController : MonoBehaviour
     private bool _isJumpReady;
     private bool _isGround = false;
 
+    public float _canpushMass;
+
     //Start
     private void Start()
     {
