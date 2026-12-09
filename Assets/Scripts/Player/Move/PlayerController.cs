@@ -1,14 +1,21 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+
+/// <summary>
+/// プレイヤーの移動、ジャンプのクラス
+/// </summary>
 public class PlayerController : MonoBehaviour
 {
     private Rigidbody2D _rigidbody;
 
+    [Header("移動速度")]
     [SerializeField] private float _moveSpeed;
     private Vector2 _moveValue;
 
+    [Header("ジャンプの最大の高さ")]
     [SerializeField] private float _maxJumpHight;
+    [Header("ジャンプの上昇速度")]
     [SerializeField] private float _jumpSpeed;
     private float _nowHight;
     private bool _isJumpReady;
@@ -16,8 +23,8 @@ public class PlayerController : MonoBehaviour
 
     public float _canpushMass;
 
-    //Start
-    private void Start()
+    //Awake
+    private void Awake()
     {
         if (GetComponent<Rigidbody2D>() == null)
         {

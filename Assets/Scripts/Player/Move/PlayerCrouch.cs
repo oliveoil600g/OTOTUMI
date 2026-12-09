@@ -2,13 +2,19 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+
+/// <summary>
+/// プレイヤーのしゃがませるクラス
+/// </summary>
 public class PlayerCrouch : MonoBehaviour
 {
     private SpriteRenderer _spriteRenderer;
     private BoxCollider2D _boxCollider2D;
     private Sprite _defaultSprite;
+    [Header("しゃがんだ時の画像")]
     [SerializeField] private Sprite _crouchSprite;
     private Vector2 _defaultSize;
+    [Header("しゃがんだ時の当たり判定の大きさ")]
     [SerializeField] private Vector2 _crouchSize;
 
     private void Awake()

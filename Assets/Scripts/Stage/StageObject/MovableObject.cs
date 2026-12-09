@@ -1,15 +1,20 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
+
+/// <summary>
+/// プレイヤーが押せるオブジェクトにするクラス
+/// </summary>
 public class MovableObject : MonoBehaviour
 {
+    [Header("プレイヤーの移動スクリプト")]
     [SerializeField] private PlayerController _playerController;
 
     private Rigidbody2D _rigidbody;
 
+    [Header("オブジェクトの重さ")]
     [SerializeField] private float _mass;
 
-    private void Start()
+    private void Awake()
     {
         _rigidbody = GetComponent<Rigidbody2D>();
         if (_rigidbody == null)
@@ -42,6 +47,9 @@ public class MovableObject : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// オブジェクトを押すメソッド
+    /// </summary>
     private void PushObject()
     {
         if(_playerController._canpushMass >= _mass)
