@@ -1,5 +1,7 @@
 using UnityEngine;
-
+/// <summary>
+/// 鳥ににつけるスクリプト
+/// </summary>
 public class DropFeather : MonoBehaviour
 {
 

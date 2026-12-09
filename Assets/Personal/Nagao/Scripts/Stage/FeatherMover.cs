@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// 鳥の羽Prefabにつけるスクリプト
+/// </summary>
 public class FeatherMover : MonoBehaviour
 {
     [Header("設定")]

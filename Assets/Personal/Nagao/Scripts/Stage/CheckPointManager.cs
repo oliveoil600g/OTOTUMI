@@ -1,5 +1,7 @@
 using UnityEngine;
-
+/// <summary>
+///GameManagerにつけるスクリプト
+/// </summary>
 public class CheckPointManager : MonoBehaviour
 {
     public Vector2 checkPoint;

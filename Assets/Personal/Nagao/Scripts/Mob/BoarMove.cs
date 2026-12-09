@@ -1,21 +1,25 @@
 
 using UnityEngine;
 
+/// <summary>
+/// いのししにつけるスクリプト
+/// </summary>
 public class BoarMove : MonoBehaviour
 {
     [SerializeField, Tooltip("いのししのスピード")]
     public float moveSpeed = 3f;
 
+    private CheckPointManager checkPointManager;
+
     private Rigidbody2D _rb;
     private bool isCharging = false;
-
-    void Start()
+    void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
     }
-
     void FixedUpdate()
     {
+        //突進
         if (isCharging)
         {
             _rb.MovePosition(
@@ -23,7 +27,6 @@ public class BoarMove : MonoBehaviour
             );
         }
     }
-
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
@@ -39,6 +42,13 @@ public class BoarMove : MonoBehaviour
         {
             isCharging = false;
             Debug.Log("突進停止！");
+        }
+    }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            PlayerDeathManager.Instance.Die(collision.transform);
         }
     }
 }
