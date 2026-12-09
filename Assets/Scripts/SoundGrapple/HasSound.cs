@@ -2,5 +2,6 @@ using UnityEngine;
 
 public class HasSound : MonoBehaviour
 {
-    [SerializeField] public static GameObject[] SoundSkills;
+    public static int SkillCounter = 2;
+    public static SoundKind[] SoundSkills = new SoundKind[SkillCounter];
 }
