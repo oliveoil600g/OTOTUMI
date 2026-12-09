@@ -553,7 +553,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1564463126
+--- !u!1 &1582323656
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -561,37 +561,37 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1564463128}
-  - component: {fileID: 1564463127}
+  - component: {fileID: 1582323658}
+  - component: {fileID: 1582323657}
   m_Layer: 0
-  m_Name: GetSound
+  m_Name: SoundGrapple
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1564463127
+--- !u!114 &1582323657
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1564463126}
+  m_GameObject: {fileID: 1582323656}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ad8d548403f82d4d8b1eee13f8b2ba6, type: 3}
+  m_Script: {fileID: 11500000, guid: 95501fdc122ee3b4a99f902eebb0f4f4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GetSound
---- !u!4 &1564463128
+  m_EditorClassIdentifier: Assembly-CSharp::SoundGrapple
+--- !u!4 &1582323658
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1564463126}
+  m_GameObject: {fileID: 1582323656}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.57892, y: -0.66975, z: 1.87225}
+  m_LocalPosition: {x: 0.57892, y: -0.77233, z: 1.87225}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -604,5 +604,5 @@ SceneRoots:
   - {fileID: 86874461}
   - {fileID: 1215309275}
   - {fileID: 1425156526}
-  - {fileID: 1564463128}
   - {fileID: 480951941}
+  - {fileID: 1582323658}
