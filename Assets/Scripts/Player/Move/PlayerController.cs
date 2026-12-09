@@ -14,14 +14,16 @@ public class PlayerController : MonoBehaviour
     private bool _isJumpReady;
     private bool _isGround = false;
 
-    //Start
-    private void Start()
+    private void Awake()
     {
         if (GetComponent<Rigidbody2D>() == null)
         {
             this.gameObject.AddComponent<Rigidbody2D>();
         }
         _rigidbody = GetComponent<Rigidbody2D>();
+    }
+    private void Start()
+    {
         _nowHight = 0;
     }
 

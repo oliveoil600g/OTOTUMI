@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// 鳥につけるスクリプト
+/// </summary>
 public class BirdMove : MonoBehaviour
 {
     [SerializeField, Tooltip("鳥の動くスピード")]

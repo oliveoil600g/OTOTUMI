@@ -1,6 +1,8 @@
 using UnityEngine;
 using DG.Tweening;
-
+/// <summary>
+/// ぐーぐーの擬音エフェクトにつけるスクリプト
+/// </summary>
 public class GuuEffect : MonoBehaviour
 {
     [Header("アニメーション設定")]
