@@ -3,19 +3,19 @@ using UnityEngine.InputSystem;
 
 
 /// <summary>
-/// ƒvƒŒƒCƒ„[‚ÌˆÚ“®AƒWƒƒƒ“ƒv‚ÌƒNƒ‰ƒX
+/// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç§»å‹•ã€ã‚¸ãƒ£ãƒ³ãƒ—ã®ã‚¯ãƒ©ã‚¹
 /// </summary>
 public class PlayerController : MonoBehaviour
 {
     private Rigidbody2D _rigidbody;
 
-    [Header("ˆÚ“®‘¬“x")]
+    [Header("ç§»å‹•é€Ÿåº¦")]
     [SerializeField] private float _moveSpeed;
     private Vector2 _moveValue;
 
-    [Header("ƒWƒƒƒ“ƒv‚ÌÅ‘å‚Ì‚‚³")]
+    [Header("ã‚¸ãƒ£ãƒ³ãƒ—ã®æœ€å¤§ã®é«˜ã•")]
     [SerializeField] private float _maxJumpHight;
-    [Header("ƒWƒƒƒ“ƒv‚Ìã¸‘¬“x")]
+    [Header("ã‚¸ãƒ£ãƒ³ãƒ—ã®ä¸Šæ˜‡é€Ÿåº¦")]
     [SerializeField] private float _jumpSpeed;
     private float _nowHight;
     private bool _isJumpReady;
@@ -31,6 +31,9 @@ public class PlayerController : MonoBehaviour
             this.gameObject.AddComponent<Rigidbody2D>();
         }
         _rigidbody = GetComponent<Rigidbody2D>();
+    }
+    private void Start()
+    {
         _nowHight = 0;
     }
 
@@ -39,7 +42,7 @@ public class PlayerController : MonoBehaviour
     {
         _rigidbody.linearVelocity += new Vector2(_moveValue.x * _moveSpeed * Time.deltaTime, 0f);
 
-        //’n–Ê‚É‚¢‚é‚Æ‚«
+        //åœ°é¢ã«ã„ã‚‹ã¨ã
         if (_isGround)
         {
             if (Keyboard.current.spaceKey.isPressed)
@@ -53,7 +56,7 @@ public class PlayerController : MonoBehaviour
                 _nowHight = 0;
             }
         }
-        //ƒWƒƒƒ“ƒv’†
+        //ã‚¸ãƒ£ãƒ³ãƒ—ä¸­
         if (Keyboard.current.spaceKey.isPressed && _nowHight <= _maxJumpHight && _isJumpReady)
         {
             _rigidbody.linearVelocity = new Vector2(_rigidbody.linearVelocity.x, _jumpSpeed);
@@ -67,7 +70,7 @@ public class PlayerController : MonoBehaviour
     }
 
     /// <summary>
-    /// ŒÄ‚Ñæ‚ÉVelocity‚ğ“n‚·ƒƒ\ƒbƒh
+    /// å‘¼ã³å…ˆã«Velocityã‚’æ¸¡ã™ãƒ¡ã‚½ãƒƒãƒ‰
     /// </summary>
     /// <returns></returns>
     public Vector2 GetVelocity()
@@ -76,7 +79,7 @@ public class PlayerController : MonoBehaviour
     }
 
     /// <summary>
-    /// ˆÚ“®‚ÌInputSystem
+    /// ç§»å‹•ã®InputSystem
     /// </summary>
     /// <param name="value"></param>
     void OnMove(InputValue value)

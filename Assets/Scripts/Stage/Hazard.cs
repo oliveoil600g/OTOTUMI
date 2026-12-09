@@ -1,13 +1,17 @@
+
 using UnityEngine;
 
+/// <summary>
+/// とげにつけるスクリプト
+/// </summary>
 public class Hazard : MonoBehaviour
 {
-    [SerializeField] private PlayerDeath playerDeath;
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.tag == "Player")
+        if (other.CompareTag("Player"))
         {
-            playerDeath.Die();
+            PlayerDeathManager.Instance.Die(other.transform);
+            Debug.Log("a");
         }
     }
 }
