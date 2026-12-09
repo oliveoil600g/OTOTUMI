@@ -8,7 +8,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float _moveSpeed;
     private Vector2 _moveValue;
 
-    [SerializeField] private int _maxJumpHight;
+    [SerializeField] private float _maxJumpHight;
     [SerializeField] private float _jumpSpeed;
     private float _nowHight;
     private bool _isJumpReady;
@@ -55,6 +55,15 @@ public class PlayerController : MonoBehaviour
             _isJumpReady = false;
             _nowHight = 0;
         }
+    }
+
+    /// <summary>
+    /// ŒÄ‚Ñæ‚ÉVelocity‚ğ“n‚·ƒƒ\ƒbƒh
+    /// </summary>
+    /// <returns></returns>
+    public Vector2 GetVelocity()
+    {
+        return _rigidbody.linearVelocity;
     }
 
     /// <summary>
