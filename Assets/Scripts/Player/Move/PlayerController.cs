@@ -1,19 +1,29 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+
+/// <summary>
+/// プレイヤーの移動、ジャンプのクラス
+/// </summary>
 public class PlayerController : MonoBehaviour
 {
     private Rigidbody2D _rigidbody;
 
+    [Header("移動速度")]
     [SerializeField] private float _moveSpeed;
     private Vector2 _moveValue;
 
-    [SerializeField] private int _maxJumpHight;
+    [Header("ジャンプの最大の高さ")]
+    [SerializeField] private float _maxJumpHight;
+    [Header("ジャンプの上昇速度")]
     [SerializeField] private float _jumpSpeed;
     private float _nowHight;
     private bool _isJumpReady;
     private bool _isGround = false;
 
+    public float _canpushMass;
+
+    //Awake
     private void Awake()
     {
         if (GetComponent<Rigidbody2D>() == null)
@@ -32,7 +42,7 @@ public class PlayerController : MonoBehaviour
     {
         _rigidbody.linearVelocity += new Vector2(_moveValue.x * _moveSpeed * Time.deltaTime, 0f);
 
-        //�n�ʂɂ���Ƃ�
+        //地面にいるとき
         if (_isGround)
         {
             if (Keyboard.current.spaceKey.isPressed)
@@ -46,7 +56,7 @@ public class PlayerController : MonoBehaviour
                 _nowHight = 0;
             }
         }
-        //�W�����v��
+        //ジャンプ中
         if (Keyboard.current.spaceKey.isPressed && _nowHight <= _maxJumpHight && _isJumpReady)
         {
             _rigidbody.linearVelocity = new Vector2(_rigidbody.linearVelocity.x, _jumpSpeed);
@@ -60,7 +70,16 @@ public class PlayerController : MonoBehaviour
     }
 
     /// <summary>
-    /// �ړ���InputSystem
+    /// 呼び先にVelocityを渡すメソッド
+    /// </summary>
+    /// <returns></returns>
+    public Vector2 GetVelocity()
+    {
+        return _rigidbody.linearVelocity;
+    }
+
+    /// <summary>
+    /// 移動のInputSystem
     /// </summary>
     /// <param name="value"></param>
     void OnMove(InputValue value)
