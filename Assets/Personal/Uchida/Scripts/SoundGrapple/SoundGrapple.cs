@@ -34,7 +34,7 @@ public class SoundGrapple : MonoBehaviour
 
                         case SoundKind.Fuwa:
                             _hasSound = represent.SoundKind;
-                            ReceiptInventory();
+                            HasSound.AddSound(_hasSound);
                             break;
                     }
                 }
@@ -47,21 +47,6 @@ public class SoundGrapple : MonoBehaviour
 
             }
         }
-    }
-
-    void ReceiptInventory()
-    {
-        if (HasSound.CurrentSkillCount >= HasSound.SkillCounter)
-        {
-            Debug.Log("インベントリがいっぱいだよ");
-            return;
-        }
-
-        HasSound.SoundSkills[HasSound.CurrentSkillCount] = _hasSound;
-
-        HasSound.CurrentSkillCount++;
-
-        Debug.Log($"インベントリ{HasSound.CurrentSkillCount}に追加した");
     }
 
 }
