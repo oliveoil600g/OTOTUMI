@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 /// </summary>
 public class PlayerController : MonoBehaviour
 {
-    private Rigidbody2D _rigidbody;
+    public Rigidbody2D _rigidbody;
 
     [Header("移動速度")]
     [SerializeField] private float _moveSpeed;
