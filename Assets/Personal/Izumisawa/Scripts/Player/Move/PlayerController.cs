@@ -11,6 +11,8 @@ public class PlayerController : MonoBehaviour
 
     [Header("移動速度")]
     [SerializeField] private float _moveSpeed;
+    [Header("ダッシュの速度")]
+    [SerializeField] private float _dashSpeed;
     private Vector2 _moveValue;
 
     [Header("ジャンプの最大の高さ")]
@@ -32,6 +34,7 @@ public class PlayerController : MonoBehaviour
         }
         _rigidbody = GetComponent<Rigidbody2D>();
     }
+
     private void Start()
     {
         _nowHight = 0;
@@ -40,7 +43,15 @@ public class PlayerController : MonoBehaviour
     //FixedUpdate
     private void FixedUpdate()
     {
-        _rigidbody.linearVelocity += new Vector2(_moveValue.x * _moveSpeed * Time.deltaTime, 0f);
+        //ダッシュ
+        if (Keyboard.current.leftShiftKey.isPressed)
+        {
+            _rigidbody.linearVelocity += new Vector2(_moveValue.x * _dashSpeed * Time.deltaTime, 0f);
+        }
+        else //移動
+        {
+            _rigidbody.linearVelocity += new Vector2(_moveValue.x * _moveSpeed * Time.deltaTime, 0f);
+        }
 
         //地面にいるとき
         if (_isGround)
