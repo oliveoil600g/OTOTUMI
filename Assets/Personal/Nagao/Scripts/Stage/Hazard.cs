@@ -1,6 +1,5 @@
 
 using UnityEngine;
-
 /// <summary>
 /// とげにつけるスクリプト
 /// </summary>
@@ -11,7 +10,6 @@ public class Hazard : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             PlayerDeathManager.Instance.Die(other.transform);
-            Debug.Log("a");
         }
     }
 }

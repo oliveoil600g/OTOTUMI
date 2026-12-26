@@ -5,6 +5,9 @@ using UnityEngine;
 /// </summary>
 public class PlayerDeathManager : MonoBehaviour
 {
+    [Header("数値設定")]
+    [SerializeField]
+    private float fadeWaitDuration = 0.2f;
     public static PlayerDeathManager Instance { get; private set; }
 
     private CheckPointManager checkPointManager;
@@ -32,6 +35,7 @@ public class PlayerDeathManager : MonoBehaviour
     /// </summary>
     public void Die(Transform player)
     {
+        FadeSystem.Instance.Fade(fadeWaitDuration);
         //Dieの呼び出し方法は PlayerDeathManager.Instance.Die(プレイヤーのTransform);
 
         if (player == null || checkPointManager == null)

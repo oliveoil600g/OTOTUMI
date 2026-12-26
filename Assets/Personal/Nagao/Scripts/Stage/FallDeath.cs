@@ -19,7 +19,6 @@ public class FallDeath : MonoBehaviour
 
             // ƒvƒŒƒCƒ„[‚ğ•œŠˆ‚³‚¹‚é
             PlayerDeathManager.Instance.Die(player);
-
             Debug.Log("PlayerDeath");
         }
 
