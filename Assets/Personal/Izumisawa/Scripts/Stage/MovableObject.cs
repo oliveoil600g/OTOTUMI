@@ -34,7 +34,7 @@ public class MovableObject : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            PushObject();
+            PushObject(collision.transform);
         }
     }
 
@@ -50,12 +50,17 @@ public class MovableObject : MonoBehaviour
     /// <summary>
     /// オブジェクトを押すメソッド
     /// </summary>
-    private void PushObject()
+    private void PushObject(Transform player)
     {
         if(_playerController._canpushMass >= _mass)
         {
-            _rigidbody.constraints = RigidbodyConstraints2D.FreezeRotation;
-            _rigidbody.linearVelocity = new Vector2(_playerController.GetVelocity().x, 0f);
+            var playerVel = new Vector2(_playerController.GetVelocity().x, 0f);
+            if (playerVel.x <= 0 && player.position.x - transform.position.x >= 0 ||
+                playerVel.x >= 0 && player.position.x - transform.position.x <= 0)
+            {
+                _rigidbody.constraints = RigidbodyConstraints2D.FreezeRotation;
+                _rigidbody.linearVelocity = playerVel;
+            }
         }
     }
 }
