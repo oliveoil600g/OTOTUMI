@@ -63,4 +63,9 @@ public class MovableObject : MonoBehaviour
             }
         }
     }
+
+    public void SetMass(float mass)
+    {
+        _mass = mass;
+    }
 }

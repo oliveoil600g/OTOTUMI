@@ -5,8 +5,10 @@ using UnityEngine;
 /// ふわっ 軽くする
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
-public class FuwaEffect : MonoBehaviour
+public class FuwaEffect : SoundEffect
 {
+    [SerializeField] private float _pushMass = 0.1f;
+
     [SerializeField] private float _effectDuration = 4f;
 
     [SerializeField] private float _slowGravityScale = 0.3f;
@@ -29,11 +31,17 @@ public class FuwaEffect : MonoBehaviour
         _defaultGravityScale = _rb.gravityScale;
     }
 
+    private void Start()
+    {
+        ApplyFuwaEffect();
+    }
+
     /// <summary>
     /// 軽くする
     /// </summary>
     public void ApplyFuwaEffect()
     {
+        gameObject.GetComponent<MovableObject>().SetMass(_pushMass);
         _rb.mass = _lightMass;
         _rb.gravityScale = _slowGravityScale;
         StopAllCoroutines();
